@@ -32,7 +32,7 @@ list.addEventListener("click",e=>{
  const b=e.target.closest(".pillar");if(!b||b.getAttribute("aria-pressed")=="true")return;
  $$(".pillar").forEach(x=>x.setAttribute("aria-pressed",x==b));
  cap.textContent=b.dataset.cap;
- img.style.opacity=.35;setTimeout(()=>{img.src=b.dataset.img;img.style.opacity=1},220);
+ img.style.opacity=.35;setTimeout(()=>{img.src=b.dataset.img;img.style.objectPosition=b.dataset.focus;img.style.opacity=1},220);
 });
 }
 

@@ -59,27 +59,44 @@ SplitText.create(".essay .body",{
 });
 }
 
-/* closing section: moving the cursor leaves a short trail of small prints */
+/* closing: a responsive trail of small prints.
+   A fixed pool is recycled (no waiting for old prints to finish), prints spawn on distance or time while moving,
+   inherit the cursor's direction and speed, and stay faint over the copy so the headline remains readable.
+   Clicking the section (not the buttons) fans out a small burst. */
 function trail(g){
 const box=$(".closing");if(!box)return;
 const copy=box.querySelector(".wrap");
-const srcs=Object.values(IMG).map(u=>u.replace(/w=\d+/,"w=360"));
-srcs.forEach(u=>{const i=new Image();i.src=u});
-let n=0,lx=-999,ly=-999,live=0;
-box.addEventListener("pointermove",e=>{
- const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- if(Math.hypot(x-lx,y-ly)<100||live>7)return;
- /* keep the copy readable: no prints over or right next to the text block */
- const t=copy.getBoundingClientRect(),m=90;
- if(e.clientX>t.left-m&&e.clientX<t.right+m&&e.clientY>t.top-m&&e.clientY<t.bottom+m)return;
- lx=x;ly=y;live++;
+const srcs=[...new Set(Object.values(IMG))].map(u=>u.replace(/w=\d+/,"w=360"));
+const pool=[...srcs,...srcs].map(u=>{
  const el=document.createElement("figure");
  el.className="trail";el.setAttribute("aria-hidden","true");
- el.innerHTML=`<img src="${srcs[n++%srcs.length]}" alt="">`;
- el.style.left=x+"px";el.style.top=y+"px";
- box.insertBefore(el,box.querySelector(".wrap"));
- g.timeline({onComplete:()=>{el.remove();live--}})
-  .fromTo(el,{opacity:0,scale:.6,rotate:g.utils.random(-10,10)},{opacity:1,scale:1,duration:.35,ease:"power2.out"})
-  .to(el,{opacity:0,y:30,scale:.9,duration:.7,ease:"power2.in"},"+=.45");
+ el.innerHTML=`<img src="${u}" alt="" decoding="async">`;
+ box.insertBefore(el,copy);return el;
+});
+let i=0,lx=0,ly=0,lt=0,fresh=true;
+const clamp=g.utils.clamp(-16,16);
+const inCopy=(cx,cy)=>[...copy.children].some(c=>{const r=c.getBoundingClientRect();return cx>r.left-24&&cx<r.right+24&&cy>r.top-24&&cy<r.bottom+24});
+const spawn=(x,y,vx,vy,cx,cy)=>{
+ const el=pool[i++%pool.length];
+ g.killTweensOf(el);box.insertBefore(el,copy);
+ const faint=inCopy(cx,cy),sp=Math.min(Math.hypot(vx,vy)/40,1.6);
+ g.set(el,{x,y,xPercent:-50,yPercent:-50,rotate:clamp(vx*.25),scale:.55,opacity:0});
+ g.timeline()
+  .to(el,{x:x+vx*.9,y:y+vy*.9,rotate:clamp(vx*.12),scale:faint?.72:.9+sp*.12,opacity:faint?.28:1,duration:.5,ease:"power3.out"})
+  .to(el,{y:"+=36",scale:.82,opacity:0,duration:.55,ease:"power2.in"},"+=.18");
+};
+box.addEventListener("pointerenter",()=>{fresh=true});
+box.addEventListener("pointermove",e=>{
+ const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now();
+ if(fresh){lx=x;ly=y;lt=now;fresh=false}
+ const dx=x-lx,dy=y-ly,d=Math.hypot(dx,dy);
+ if(d<8||(d<48&&now-lt<60))return;
+ spawn(x,y,dx,dy,e.clientX,e.clientY);
+ lx=x;ly=y;lt=now;
+});
+box.addEventListener("pointerdown",e=>{
+ if(e.button!==0||e.target.closest("a,button"))return;
+ const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(let k=0;k<5;k++){const a=-Math.PI/2+(k-2)*.55;spawn(x,y,Math.cos(a)*90,Math.sin(a)*90,e.clientX,e.clientY)}
 });
 }

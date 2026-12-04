@@ -17,7 +17,8 @@ js/cat.js           this direction only: draggable hero prints (GSAP Draggable +
 js/main.js          entry
 ```
 
-- Cat details (all CSS unless noted): paw cursor on mouse devices (filled over anything clickable), ears peeking over buttons on hover, link arrows that turn into a paw, paw separators, a walking-paws scroll cue, a peeling "Sample profile" sticker on kitten prints, and a short trail of prints following the cursor in the closing section (kept clear of the copy). Reduced motion turns off the animated ones; drag stays available.
+- Cat details (all CSS unless noted): paw cursor on mouse devices (filled over anything clickable), ears peeking over buttons on hover, link arrows that turn into a paw, paw separators, a walking-paws scroll cue, a peeling "Sample profile" sticker on kitten prints, and a trail of prints following the cursor in the closing section (faint over the copy; click the section for a burst). Reduced motion turns off the animated ones; drag stays available.
+- Cropping: each image can have a focal point in `FOCUS` (content.js) so faces stay in frame; static images use an inline `object-position`. Default is slightly above centre.
 - Photos are framed as prints (`.print` + `figcaption`; `.oat`, `.tilt-l`, `.tilt-r`, `.cap-r` modifiers).
 - Any element with `data-enq="boarding|kitten"` opens the enquiry drawer; `data-kitten` preselects a profile.
 - `data-reveal` fades content up once on scroll; `data-parallax="10"` drifts an image. Nothing is hidden without JS, and reduced motion turns all of it off.

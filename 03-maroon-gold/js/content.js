@@ -7,6 +7,9 @@ export const IMG={
  care:U("1548247416-ec66f4900b2e"),feed:U("1574158622682-e40e69881006"),updates:U("1518791841217-8f162f1e1131"),
  alistair:U("1592194996308-7b43878e84a6",1200),margot:U("1561948955-570b270e7c36",1100),julian:U("1606214174585-fe31582dc6ee",1000)
 };
+/* focal point per image (CSS object-position, "x% y%"): keeps faces in frame when a photo is cropped.
+   Unlisted images use the stylesheet default. Tune these when the final photography arrives. */
+export const FOCUS={play:"50% 8%",care:"50% 16%",margot:"50% 22%"};
 const PH=t=>`<span class="ph-text">[${t}]</span>`;
 
 export const PILLARS=[

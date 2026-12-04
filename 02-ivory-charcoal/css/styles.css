@@ -41,7 +41,7 @@ h2+.body,h2+.stack{margin-top:2rem}
 
 /* photography */
 .ph{position:relative;overflow:hidden;margin:0;background:var(--frame)}
-.ph img{width:100%;height:100%;object-fit:cover;filter:var(--grade);transition:transform 1.5s var(--ease),opacity .5s var(--ease)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:var(--grade);transition:transform 1.5s var(--ease),opacity .5s var(--ease)}
 .ph::after{content:"";position:absolute;inset:0;background:var(--tint,none);pointer-events:none}
 .ph:hover img{transform:scale(1.03)}
 img.missing{opacity:0}
