@@ -464,9 +464,6 @@ input,textarea{cursor:text}}
 .face.back{transform:rotateY(180deg)}
 /* page contents */
 .pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9cqi 10cqi;text-align:center;color:#29363B}
-.pg .no{position:absolute;bottom:5cqi;font:500 clamp(.5rem,2.6cqi,.66rem)/1 var(--sans);letter-spacing:.2em;color:#526B75;opacity:.7}
-.page.left .pg .no,.leaf .back .pg .no{left:7cqi}.page.right .pg .no,.leaf .front .pg .no{right:7cqi}
-.book.single .pg .no{right:7cqi;left:auto}
 .snap{position:relative;margin:0 0 6cqi;width:76cqi;aspect-ratio:1/1.02;padding:2.2cqi;background:#fff;box-shadow:0 1px 2px rgba(41,54,59,.12),0 10px 22px -14px rgba(41,54,59,.4);rotate:-1.4deg}
 .pg.photo.r .snap{rotate:1.2deg}
 .snap img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;background:#DCE7E9}
@@ -486,7 +483,10 @@ input,textarea{cursor:text}}
 .pg.end .eyebrow{margin:0}
 /* controls */
 .album-ctrl{display:flex;align-items:center;gap:1.25rem}
-.album-ctrl p{margin:0;min-width:7.5rem;text-align:center;font:500 .66rem/1 var(--sans);letter-spacing:.22em;color:#526B75}
+.dots{display:flex;align-items:center;gap:.55rem;min-width:7.5rem;justify-content:center}
+.dots i{width:.4rem;height:.4rem;border-radius:50%;background:#AFC4CA;transition:background .4s var(--ease),transform .4s var(--ease)}
+.dots i.on{background:#526B75;transform:scale(1.35)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .turn{width:3rem;height:3rem;display:grid;place-items:center;border:1px solid #526B75;border-radius:50%;color:#29363B;transition:background .4s var(--ease),color .4s var(--ease),opacity .3s}
 .turn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.2}
 .turn:hover:not(:disabled){background:#526B75;color:#F7F7F3}
@@ -494,3 +494,6 @@ input,textarea{cursor:text}}
 .album-foot{margin-top:clamp(2.5rem,4vw,3.5rem);display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
 .note-line{margin:0;font-size:.8rem;color:var(--muted)}
 .album-foot .link{color:#29363B}
+
+/* kitten cards: no number label, age only */
+.kit .meta span:empty{display:none}

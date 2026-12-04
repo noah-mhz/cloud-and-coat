@@ -14,27 +14,27 @@ export const FOCUS={play:"50% 8%",care:"50% 16%",casper:"50% 22%"};
 const PH=t=>`<span class="ph-text">[${t}]</span>`;
 
 export const PILLARS=[
- {t:"Comfortable Accommodation",i:"rooms",d:"Individual walk-in suites designed for acoustic calm, generous natural light, and complete privacy between feline guests.",cap:"01. Comfortable Accommodation — Private, sunlit suites crafted with natural timber and soft textiles."},
- {t:"Dedicated Resting Areas",i:"rest",d:"Thoughtfully layered heights—from sunlit observation ledges to secluded wool-lined nooks for deep, undisturbed sleep.",cap:"02. Dedicated Resting Areas — Elevated window perches and quiet, enclosed timber hideaways."},
- {t:"Play &amp; Enrichment",i:"play",d:"Individual curiosity and play sessions paced to each cat’s temperament, featuring natural sisal textures and tactile enrichment.",cap:"03. Play & Enrichment — Unhurried solo exploration and gentle interactive sessions."},
- {t:"Feeding Routines",i:"feed",d:"Careful adherence to your cat’s exact meals, portion preferences, and timing—served in sanitised ceramic bowls with fresh filtered water.",cap:"04. Feeding Routines — Familiar home dietary schedules served in stoneware vessels."},
- {t:"Attentive Care",i:"care",d:"Daily wellness observation, gentle coat care, and calm companionship led entirely by your cat’s comfort signals.",cap:"05. Attentive Care — Gentle coat brushing and consent-led human companionship."},
- {t:"Owner Updates",i:"updates",d:"Composed daily messages sharing appetite, rest patterns, and quiet moments—paired with natural photographs of your companion.",cap:"06. Owner Updates — Thoughtful daily notes and natural-light portraits while you travel."}
+ {t:"Comfortable Accommodation",i:"rooms",d:"Individual walk-in suites designed for acoustic calm, generous natural light, and complete privacy between feline guests.",cap:"Comfortable Accommodation — Private, sunlit suites crafted with natural timber and soft textiles."},
+ {t:"Dedicated Resting Areas",i:"rest",d:"Thoughtfully layered heights—from sunlit observation ledges to secluded wool-lined nooks for deep, undisturbed sleep.",cap:"Dedicated Resting Areas — Elevated window perches and quiet, enclosed timber hideaways."},
+ {t:"Play &amp; Enrichment",i:"play",d:"Individual curiosity and play sessions paced to each cat’s temperament, featuring natural sisal textures and tactile enrichment.",cap:"Play & Enrichment — Unhurried solo exploration and gentle interactive sessions."},
+ {t:"Feeding Routines",i:"feed",d:"Careful adherence to your cat’s exact meals, portion preferences, and timing—served in sanitised ceramic bowls with fresh filtered water.",cap:"Feeding Routines — Familiar home dietary schedules served in stoneware vessels."},
+ {t:"Attentive Care",i:"care",d:"Daily wellness observation, gentle coat care, and calm companionship led entirely by your cat’s comfort signals.",cap:"Attentive Care — Gentle coat brushing and consent-led human companionship."},
+ {t:"Owner Updates",i:"updates",d:"Composed daily messages sharing appetite, rest patterns, and quiet moments—paired with natural photographs of your companion.",cap:"Owner Updates — Thoughtful daily notes and natural-light portraits while you travel."}
 ];
 
 export const KITTENS=[
- {n:"Astrid",breed:"British Shorthair",label:"No. 01",age:"14 weeks",i:"astrid",alt:"Silver-grey kitten looking softly toward natural daylight",cta:"Enquire About Astrid",d:"Poised, observant, and quietly affectionate. Astrid enjoys sunlit morning windows and soft vocal greetings, settling happily beside calm company in the evening."},
- {n:"Casper",breed:"Ragdoll",label:"No. 02",age:"15 weeks",i:"casper",alt:"Blue-eyed kitten resting on soft neutral fabric",cta:"Enquire About Casper",d:"Velvet-coated and deeply trusting. Casper relaxes effortlessly when held and follows familiar footsteps from room to room with gentle curiosity."},
- {n:"Freja",breed:"Siberian",label:"No. 03",age:"13 weeks",i:"freja",alt:"Tabby kitten nestled in warm linen",cta:"Enquire About Freja",d:"Bright-spirited yet composed. Freja delights in interactive feather play before curling into a warm, purring stillness on knitted throws."},
- {n:"Theo",breed:"Scottish Straight",label:"No. 04",age:"16 weeks",i:"theo",alt:"Warm cream and ginger kitten resting peacefully",cta:"Enquire About Theo",d:"Gentle, attentive, and wonderfully adaptable. Theo thrives in peaceful indoor homes where patience, soft routines, and companionship are cherished."}
+ {n:"Astrid",breed:"British Shorthair",label:"",age:"14 weeks",i:"astrid",alt:"Silver-grey kitten looking softly toward natural daylight",cta:"Enquire About Astrid",d:"Poised, observant, and quietly affectionate. Astrid enjoys sunlit morning windows and soft vocal greetings, settling happily beside calm company in the evening."},
+ {n:"Casper",breed:"Ragdoll",label:"",age:"15 weeks",i:"casper",alt:"Blue-eyed kitten resting on soft neutral fabric",cta:"Enquire About Casper",d:"Velvet-coated and deeply trusting. Casper relaxes effortlessly when held and follows familiar footsteps from room to room with gentle curiosity."},
+ {n:"Freja",breed:"Siberian",label:"",age:"13 weeks",i:"freja",alt:"Tabby kitten nestled in warm linen",cta:"Enquire About Freja",d:"Bright-spirited yet composed. Freja delights in interactive feather play before curling into a warm, purring stillness on knitted throws."},
+ {n:"Theo",breed:"Scottish Straight",label:"",age:"16 weeks",i:"theo",alt:"Warm cream and ginger kitten resting peacefully",cta:"Enquire About Theo",d:"Gentle, attentive, and wonderfully adaptable. Theo thrives in peaceful indoor homes where patience, soft routines, and companionship are cherished."}
 ];
 
 export const STANDARDS=[
- {k:"I. Hygiene &amp; Cleanliness",t:"Feline-Safe Environments",d:"Unscented, veterinary-grade sanitisation between every stay, dedicated suite ventilation, and freshly laundered natural linens."},
- {k:"II. Boarding Procedures",t:"Calm Arrival Protocol",d:"Staggered check-in appointments, pre-stay routine reviews, and verified vaccination records prior to admission."},
- {k:"III. Veterinary Arrangements",t:"Clinical Readiness",d:`Established escalation protocols with ${PH("Insert Local Veterinary Partner")} alongside coordination with your cat’s regular clinic.`},
- {k:"IV. Kitten Upbringing",t:"Socialisation &amp; Welfare",d:`Gentle domestic socialisation, age-appropriate wellness checks via ${PH("Insert Attending Veterinarian")}, and ongoing owner guidance.`},
- {k:"V. Communication &amp; Responsible Ownership",t:"Open Dialogue Before &amp; After",wide:true,d:"Consistent daily updates during boarding stays, transparent lifestyle matching for prospective kitten owners, and lifelong support whenever questions arise."}
+ {k:"Hygiene &amp; Cleanliness",t:"Feline-Safe Environments",d:"Unscented, veterinary-grade sanitisation between every stay, dedicated suite ventilation, and freshly laundered natural linens."},
+ {k:"Boarding Procedures",t:"Calm Arrival Protocol",d:"Staggered check-in appointments, pre-stay routine reviews, and verified vaccination records prior to admission."},
+ {k:"Veterinary Arrangements",t:"Clinical Readiness",d:`Established escalation protocols with ${PH("Insert Local Veterinary Partner")} alongside coordination with your cat’s regular clinic.`},
+ {k:"Kitten Upbringing",t:"Socialisation &amp; Welfare",d:`Gentle domestic socialisation, age-appropriate wellness checks via ${PH("Insert Attending Veterinarian")}, and ongoing owner guidance.`},
+ {k:"Communication &amp; Responsible Ownership",t:"Open Dialogue Before &amp; After",wide:true,d:"Consistent daily updates during boarding stays, transparent lifestyle matching for prospective kitten owners, and lifelong support whenever questions arise."}
 ];
 
 export const FAQ=[

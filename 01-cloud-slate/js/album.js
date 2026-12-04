@@ -6,21 +6,19 @@ import {IMG,FOCUS,ALBUM} from './content.js';
 
 const $=s=>document.querySelector(s);
 const N=ALBUM.length;
-const pad=n=>String(n).padStart(2,"0");
 
 function page(p,k){
 if(!p)return "";
-const no=`<span class="no">${pad(k+1)}</span>`;
 if(p.type=="title")return `<div class="pg title"><img class="mono" src="assets/brand/monogram.webp" alt="" width="640" height="344"><p class="eyebrow">The Cloud &amp; Coat Album</p><h3>Every coat tells a story.</h3><p class="small">Every little moment deserves a place in the album.</p></div>`;
-if(p.type=="end")return `<div class="pg end"><p class="pg-cap">Every little moment deserves a place in the album.</p><i class="pawdot" aria-hidden="true"></i><p class="eyebrow">Little moments. Lasting memories.</p>${no}</div>`;
+if(p.type=="end")return `<div class="pg end"><p class="pg-cap">Every little moment deserves a place in the album.</p><i class="pawdot" aria-hidden="true"></i><p class="eyebrow">Little moments. Lasting memories.</p></div>`;
 const fp=FOCUS[p.i]?` style="object-position:${FOCUS[p.i]}"`:"";
-return `<div class="pg photo${k%2?" r":""}"><figure class="snap"><img src="${IMG[p.i]}" alt="${p.cap}" loading="lazy"${fp}><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></figure><p class="pg-cap">${p.cap}</p><p class="pg-note">${p.note}</p>${no}</div>`;
+return `<div class="pg photo${k%2?" r":""}"><figure class="snap"><img src="${IMG[p.i]}" alt="${p.cap}" loading="lazy"${fp}><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></figure><p class="pg-cap">${p.cap}</p><p class="pg-note">${p.note}</p></div>`;
 }
 
 export function initAlbum(){
 const book=$("#book");if(!book)return;
 const L=book.querySelector(".left"),R=book.querySelector(".right");
-const prev=$("#albPrev"),next=$("#albNext"),count=$("#albCount");
+const prev=$("#albPrev"),next=$("#albNext"),count=$("#albCount"),dots=$("#albDots");
 const mq=matchMedia("(max-width:767px)");
 const per=()=>mq.matches?1:2;
 const html=k=>k>=0&&k<N?page(ALBUM[k],k):"";
@@ -31,7 +29,9 @@ const draw=()=>{
  L.innerHTML=html(i);R.innerHTML=per()==2?html(i+1):"";
  book.classList.toggle("single",per()==1);
  prev.disabled=i<=0;next.disabled=i+per()>=N;
- count.textContent=per()==2?`${pad(i+1)}–${pad(Math.min(i+2,N))} / ${pad(N)}`:`${pad(i+1)} / ${pad(N)}`;
+ count.textContent=per()==2?`Pages ${i+1} to ${Math.min(i+2,N)} of ${N}`:`Page ${i+1} of ${N}`;
+ const steps=Math.ceil(N/per()),at=Math.floor(i/per());
+ dots.innerHTML=Array.from({length:steps},(_,k)=>`<i${k==at?' class="on"':''}></i>`).join("");
 };
 
 const turn=dir=>{
