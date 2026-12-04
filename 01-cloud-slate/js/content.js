@@ -5,7 +5,8 @@ const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=cr
 export const IMG={
  rooms:U("1511044568932-338cba0ad803"),rest:U("1519052537078-e6302a4968d4"),play:U("1543852786-1cf6624b9987"),
  feed:U("1574158622682-e40e69881006"),care:U("1548247416-ec66f4900b2e"),updates:U("1518791841217-8f162f1e1131"),
- astrid:U("1592194996308-7b43878e84a6",1400),casper:U("1561948955-570b270e7c36",1400),freja:U("1606214174585-fe31582dc6ee",1400),theo:U("1595433707802-6b2626ef1c91",1400)
+ astrid:U("1592194996308-7b43878e84a6",1400),casper:U("1561948955-570b270e7c36",1400),freja:U("1606214174585-fe31582dc6ee",1400),theo:U("1595433707802-6b2626ef1c91",1400),
+ sunny:U("1526336024174-e58f5cdd8e13",1200),quiet:U("1573865526739-10659fec78a5",1200)
 };
 /* focal point per image (CSS object-position, "x% y%"): keeps faces in frame when a photo is cropped.
    Unlisted images use the stylesheet default. Tune these when the final photography arrives. */
@@ -41,4 +42,17 @@ export const FAQ=[
  {q:"What health requirements apply before a boarding stay?",a:`To protect every guest in residence, current core vaccinations and parasite prevention are required prior to arrival. Full admission guidelines and visiting hours will be confirmed at ${PH("Insert Facility Location / Hours")}.`},
  {q:"How does the kitten enquiry and personal introduction process work?",a:"Every kitten journey starts with a personal conversation about your home environment, daily schedule, and what kind of temperament suits you best. From there, we arrange a private, unhurried visit so you can meet in person before making any commitment."},
  {q:"Can owners visit the boarding accommodation prior to booking?",a:"Yes. Private viewings are welcomed by appointment during calm afternoon hours so current feline guests remain undisturbed. Use the Enquire button to request a private tour."}
+];
+
+/* THE CLOUD & COAT ALBUM: sample pages, in reading order (two per spread on desktop, one at a time on mobile).
+   type: "title" | "photo" | "end". Photos use IMG keys; captions are the brand's "little moments". */
+export const ALBUM=[
+ {type:"title"},
+ {type:"photo",i:"play",cap:"A curious little paw",note:"Afternoon, the sisal post"},
+ {type:"photo",i:"sunny",cap:"A favourite sunny spot",note:"Morning light, window ledge"},
+ {type:"photo",i:"freja",cap:"A playful afternoon",note:"Feather, chased and caught"},
+ {type:"photo",i:"rest",cap:"A peaceful nap",note:"Wool throw, mid-afternoon"},
+ {type:"photo",i:"casper",cap:"The beginning of a lifelong friendship",note:"First visit"},
+ {type:"photo",i:"quiet",cap:"Quiet afternoons",note:"Just watching the world"},
+ {type:"end"}
 ];

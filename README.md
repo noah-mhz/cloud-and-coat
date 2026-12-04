@@ -8,7 +8,7 @@ Three directions for the Cloud & Coat homepage (premium cat boarding + kitten pl
 | `02-ivory-charcoal/` | Ivory, charcoal, olive and clay (the brief's palette). |
 | `03-maroon-gold/` | Maroon and champagne gold. Split hero, framed portrait. |
 
-`brand/` holds the client's brand kit (spec, logo lockups, palette board). `01-cloud-slate` is the direction aligned to it.
+`brand/` holds the client's brand kit (spec, logo lockups, palette board) and the messaging guide (`messaging.md`). `01-cloud-slate` is the direction aligned to it.
 
 All three share the same class vocabulary and JS (`render.js`, `motion.js`, `main.js` are identical copies), so sections can be moved between directions. Each `styles.css` = that variant's tokens + the shared layout + its overrides.
 

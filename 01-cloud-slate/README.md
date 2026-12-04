@@ -14,10 +14,13 @@ js/render.js        builds the lookbook index, kitten cards, standards, FAQ and 
 js/motion.js        Lenis ↔ ScrollTrigger, nav, lookbook switcher, FAQ, enquiry drawer, reveals
 js/cat.js           this direction only: draggable hero prints (GSAP Draggable + Inertia), split headlines
                     (SplitText), scroll-read essay, sample stickers, print trail in the closing section
+js/album.js         The Cloud & Coat Album: page-turning photo album (pages in ALBUM, content.js)
 js/main.js          entry
 ```
 
 - Cat details (all CSS unless noted): paw cursor on mouse devices (filled over anything clickable), ears peeking over buttons on hover, link arrows that turn into a paw, paw separators, a walking-paws scroll cue, a peeling "Sample profile" sticker on kitten prints, and a trail of prints following the cursor in the closing section (faint over the copy; click the section for a burst). Reduced motion turns off the animated ones; drag stays available.
+- Copy follows `/brand/messaging.md` (brand lines and where each is used).
+- The Cloud & Coat Album: two-page spread on desktop, single page on mobile. Turn with the arrows, by clicking a page, with ← → when focused, or by swiping. Pages are sample content; edit `ALBUM` in `content.js`.
 - Brand kit (see `/brand`): palette, Cormorant Garamond + Manrope, brand line and descriptor all follow `README_brand_spec.md`. Logos in `assets/brand/` are the kit's raster artwork with the ivory background removed. They are for light backgrounds only (the illustration does not invert), so the footer sits on Misty Blue. Replace with the vector master when it exists.
 - Cropping: each image can have a focal point in `FOCUS` (content.js) so faces stay in frame; static images use an inline `object-position`. Default is slightly above centre.
 - Photos are framed as prints (`.print` + `figcaption`; `.oat`, `.tilt-l`, `.tilt-r`, `.cap-r` modifiers).
