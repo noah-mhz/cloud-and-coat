@@ -1,6 +1,7 @@
 export const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let lenis=null;
+export const getLenis=()=>lenis;
 
 export function initScroll(){
 /* lenis ↔ scrolltrigger */
