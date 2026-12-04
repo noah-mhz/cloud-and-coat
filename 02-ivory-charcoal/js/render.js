@@ -11,7 +11,7 @@ if(p)p.innerHTML=PILLARS.map((x,i)=>`<button type="button" class="pillar" aria-p
 
 /* kitten profiles (sample content) */
 const k=$("#kitList");
-if(k)k.innerHTML=KITTENS.map(x=>`<article class="kit" data-reveal><figure class="ph"><img src="${IMG[x.i]}" alt="${x.alt}" loading="lazy"></figure><div class="meta"><span>${x.label}</span><span>${x.age}</span></div><div class="name"><h3>${x.n}</h3><span>${x.breed}</span></div><p>${x.d}</p><button type="button" class="link" data-enq="kitten" data-kitten="${kitValue(x)}"><span>${x.cta||"Arrange an introduction"}</span>${ARROW}</button></article>`).join("");
+if(k)k.innerHTML=KITTENS.map(x=>`<article class="kit" data-reveal><figure class="ph" data-n="${x.n}"><img src="${IMG[x.i]}" alt="${x.alt}" loading="lazy"></figure><div class="meta"><span>${x.label}</span><span>${x.age}</span></div><div class="name"><h3>${x.n}</h3><span>${x.breed}</span></div><p>${x.d}</p><button type="button" class="link" data-enq="kitten" data-kitten="${kitValue(x)}"><span>${x.cta||"Arrange an introduction"}</span>${ARROW}</button></article>`).join("");
 
 const sel=$("#kitSel");
 if(sel)sel.innerHTML=`<option>General kitten placement enquiry</option>`+KITTENS.map(x=>`<option value="${kitValue(x)}">${x.n} (Sample Profile — ${x.breed})</option>`).join("");
