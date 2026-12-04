@@ -19,10 +19,10 @@ export const PILLARS=[
 ];
 
 export const KITTENS=[
- {n:"Astrid",breed:"British Shorthair",label:"Sample Profile 01",age:"Sample Age: 14 Weeks",i:"astrid",alt:"Silver-grey kitten looking softly toward natural daylight",cta:"Enquire About Astrid",d:"Poised, observant, and quietly affectionate. Astrid enjoys sunlit morning windows and soft vocal greetings, settling happily beside calm company in the evening."},
- {n:"Casper",breed:"Ragdoll",label:"Sample Profile 02",age:"Sample Age: 15 Weeks",i:"casper",alt:"Blue-eyed kitten resting on soft neutral fabric",cta:"Enquire About Casper",d:"Velvet-coated and deeply trusting. Casper relaxes effortlessly when held and follows familiar footsteps from room to room with gentle curiosity."},
- {n:"Freja",breed:"Siberian",label:"Sample Profile 03",age:"Sample Age: 13 Weeks",i:"freja",alt:"Tabby kitten nestled in warm linen",cta:"Enquire About Freja",d:"Bright-spirited yet composed. Freja delights in interactive feather play before curling into a warm, purring stillness on knitted throws."},
- {n:"Theo",breed:"Scottish Straight",label:"Sample Profile 04",age:"Sample Age: 16 Weeks",i:"theo",alt:"Warm cream and ginger kitten resting peacefully",cta:"Enquire About Theo",d:"Gentle, attentive, and wonderfully adaptable. Theo thrives in peaceful indoor homes where patience, soft routines, and companionship are cherished."}
+ {n:"Astrid",breed:"British Shorthair",label:"No. 01",age:"14 weeks",i:"astrid",alt:"Silver-grey kitten looking softly toward natural daylight",cta:"Enquire About Astrid",d:"Poised, observant, and quietly affectionate. Astrid enjoys sunlit morning windows and soft vocal greetings, settling happily beside calm company in the evening."},
+ {n:"Casper",breed:"Ragdoll",label:"No. 02",age:"15 weeks",i:"casper",alt:"Blue-eyed kitten resting on soft neutral fabric",cta:"Enquire About Casper",d:"Velvet-coated and deeply trusting. Casper relaxes effortlessly when held and follows familiar footsteps from room to room with gentle curiosity."},
+ {n:"Freja",breed:"Siberian",label:"No. 03",age:"13 weeks",i:"freja",alt:"Tabby kitten nestled in warm linen",cta:"Enquire About Freja",d:"Bright-spirited yet composed. Freja delights in interactive feather play before curling into a warm, purring stillness on knitted throws."},
+ {n:"Theo",breed:"Scottish Straight",label:"No. 04",age:"16 weeks",i:"theo",alt:"Warm cream and ginger kitten resting peacefully",cta:"Enquire About Theo",d:"Gentle, attentive, and wonderfully adaptable. Theo thrives in peaceful indoor homes where patience, soft routines, and companionship are cherished."}
 ];
 
 export const STANDARDS=[

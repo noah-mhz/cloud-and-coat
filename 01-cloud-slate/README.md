@@ -12,11 +12,12 @@ css/styles.css      tokens in :root, then shared layout, then this variant's ove
 js/content.js       EDIT HERE: images, boarding features, kitten profiles, standards, FAQs
 js/render.js        builds the lookbook index, kitten cards, standards, FAQ and form options
 js/motion.js        Lenis ↔ ScrollTrigger, nav, lookbook switcher, FAQ, enquiry drawer, reveals
-js/cat.js           this direction only: paw stamps on click, hero prints settling in and drifting
+js/cat.js           this direction only: draggable hero prints (GSAP Draggable + Inertia), split headlines
+                    (SplitText), scroll-read essay, sample stickers, print trail in the closing section
 js/main.js          entry
 ```
 
-- Cat details (all CSS unless noted): paw cursor on mouse devices (filled over anything clickable), ears peeking over buttons on hover, link arrows that turn into a paw, paw separators, a walking-paws scroll cue, paw stamps on click (`cat.js`). Reduced motion turns off the animated ones.
+- Cat details (all CSS unless noted): paw cursor on mouse devices (filled over anything clickable), ears peeking over buttons on hover, link arrows that turn into a paw, paw separators, a walking-paws scroll cue, a peeling "Sample profile" sticker on kitten prints, and a short trail of prints following the cursor in the closing section (kept clear of the copy). Reduced motion turns off the animated ones; drag stays available.
 - Photos are framed as prints (`.print` + `figcaption`; `.oat`, `.tilt-l`, `.tilt-r`, `.cap-r` modifiers).
 - Any element with `data-enq="boarding|kitten"` opens the enquiry drawer; `data-kitten` preselects a profile.
 - `data-reveal` fades content up once on scroll; `data-parallax="10"` drifts an image. Nothing is hidden without JS, and reduced motion turns all of it off.
