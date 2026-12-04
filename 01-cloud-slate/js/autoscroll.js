@@ -6,7 +6,10 @@ import {getLenis} from './motion.js';
 
 const FINE=matchMedia("(hover:hover) and (pointer:fine)");
 const SKIP='a[href],button,input,textarea,select,label,[contenteditable],#drawer,#pawbar,#yarn,.book';
-const DEAD=14;
+/* Chromium's middle-click autoscroll, reproduced:
+   no movement within 15 CSS px of the anchor; beyond that, speed = 0.000008 × 5000 × distance^2.2 px/s
+   (autoscroll_controller.cc kMultiplier/kExponent, applied by FixedVelocityCurve's ×5000). */
+const DEAD=15,K=0.000008*5000,EXP=2.2;
 
 export function initAutoscroll(){
  if(!FINE.matches)return;
@@ -16,26 +19,26 @@ export function initAutoscroll(){
  anchor.innerHTML='<svg viewBox="0 0 40 40"><path class="u" d="M15.5 11 20 6.5 24.5 11"/><path class="d" d="M15.5 29 20 33.5 24.5 29"/><use href="#i-paw" x="14" y="14" width="12" height="12"/></svg>';
  document.body.append(anchor);
 
- let on=false,x0=0,y0=0,dy=0,t0=0,held=false,raf=0,carry=0;
+ let on=false,x0=0,y0=0,dx=0,dy=0,held=false,raf=0,pos=0,last=0;
 
  const stop=()=>{
-  if(!on)return;on=false;cancelAnimationFrame(raf);
+  if(!on)return;on=false;cancelAnimationFrame(raf);getLenis()?.start();
   anchor.classList.remove("show","up","down");root.classList.remove("as-up","as-down","as-on");
   removeEventListener("mousemove",move);
  };
  const move=e=>{
-  dy=e.clientY-y0;
-  if(Math.abs(e.clientY-y0)>DEAD||Math.abs(e.clientX-x0)>DEAD)held=true;
+  dx=e.clientX-x0;dy=e.clientY-y0;
+  if(Math.abs(dx)>DEAD||Math.abs(dy)>DEAD)held=true;
  };
- const tick=()=>{
-  const d=Math.abs(dy)-DEAD,dir=Math.sign(dy);
+ const tick=now=>{
+  const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+  const d=Math.abs(dy)>DEAD?Math.abs(dy):0,dir=Math.sign(dy);
   root.classList.toggle("as-up",d>0&&dir<0);root.classList.toggle("as-down",d>0&&dir>0);
   anchor.classList.toggle("up",d>0&&dir<0);anchor.classList.toggle("down",d>0&&dir>0);
   if(d>0){
-   /* gentle near the anchor, faster further away (px per frame) */
-   const v=Math.min(70,Math.pow(d/10,1.45))*dir+carry;
-   const step=Math.trunc(v);carry=v-step;
-   if(step){const l=getLenis(),y=Math.min(Math.max(0,scrollY+step),root.scrollHeight-innerHeight);l?l.scrollTo(y,{immediate:true}):scrollTo(0,y)}
+   /* track position ourselves (sub-pixel steps would round away); Lenis is paused meanwhile */
+   pos=Math.min(Math.max(0,pos+K*Math.pow(d,EXP)*dt*dir),root.scrollHeight-innerHeight);
+   scrollTo({top:pos,behavior:"instant"});
   }
   raf=requestAnimationFrame(tick);
  };
@@ -44,12 +47,12 @@ export function initAutoscroll(){
   if(on){e.preventDefault();e.stopPropagation();stop();if(e.button===0)swallow();return}
   if(e.button!==1||e.target.closest(SKIP)||document.querySelector("#drawer.open"))return;
   e.preventDefault(); /* blocks the native autoscroll */
-  on=true;held=false;dy=0;carry=0;x0=e.clientX;y0=e.clientY;t0=performance.now();
+  getLenis()?.stop();on=true;held=false;dx=dy=0;pos=scrollY;last=0;x0=e.clientX;y0=e.clientY;
   anchor.style.left=x0+"px";anchor.style.top=y0+"px";anchor.classList.add("show");
   root.classList.add("as-on");
   addEventListener("mousemove",move);raf=requestAnimationFrame(tick);
  },true);
- addEventListener("mouseup",e=>{if(on&&e.button===1&&held&&performance.now()-t0>200)stop()},true);
+ addEventListener("mouseup",e=>{if(on&&e.button===1&&held)stop()},true);
  /* the click that ends autoscroll shouldn't also press whatever is under it */
  const swallow=()=>addEventListener("click",e=>{e.preventDefault();e.stopPropagation()},{capture:true,once:true});
  addEventListener("keydown",e=>{if(on&&e.key==="Escape")stop()});
