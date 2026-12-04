@@ -416,7 +416,6 @@ input,textarea{cursor:text}}
 /* hero prints: pick up, toss, bring to front */
 .hint{position:absolute;right:0;top:-2.2rem;display:flex;align-items:center;gap:.5rem;margin:0;font:400 .625rem/1 var(--sans);letter-spacing:var(--track);text-transform:uppercase;color:rgba(41,54,59,.55)}
 .hint .pawdot{width:.7rem;height:.7rem}
-@media(pointer:fine){.collage .print{cursor:grab}.collage .print.dragging{cursor:grabbing}}
 @media not (pointer:fine){.hint{display:none}}
 .collage .print.dragging{rotate:0deg;box-shadow:0 1px 1px rgba(41,54,59,.04),0 40px 70px -30px rgba(41,54,59,.5)}
 
@@ -532,7 +531,7 @@ input,textarea{cursor:text}}
 html.pawbar{scrollbar-width:none}
 html.pawbar::-webkit-scrollbar{display:none}
 #pawbar{display:none}
-html.pawbar #pawbar{display:block;position:fixed;z-index:40;top:12px;bottom:12px;right:0;width:26px;cursor:var(--cur-on);touch-action:none;outline:none}
+html.pawbar #pawbar{display:block;position:fixed;z-index:40;top:12px;bottom:12px;right:0;width:26px;touch-action:none;outline:none}
 #pawbar::before{content:"";position:absolute;inset:0 4px;border-radius:13px;background:rgba(82,107,117,.08);opacity:0;transition:opacity .4s}
 #pawbar:hover::before,#pawbar.drag::before,#pawbar:focus-visible::before{opacity:1}
 #pawbar:focus-visible::before{outline:1px solid #526B75}
@@ -545,3 +544,19 @@ html.pawbar #pawbar{display:block;position:fixed;z-index:40;top:12px;bottom:12px
 #pawbar i.dk{color:#DCE7E9}
 #pawbar:hover i.on,#pawbar.drag i.on{opacity:.9!important}
 @media(prefers-reduced-motion:reduce){#yarn,#yarn *,#pawbar i{transition:none!important}}
+:root{--cur-grab:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(16 16) scale(1.333) translate(-12 -13)%22 fill=%22#F7F7F3%22 stroke=%22#29363B%22 stroke-width=%221.05%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%224.2%22 cy=%229.6%22 r=%222.2%22/%3E%3Ccircle cx=%228.3%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2215.7%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2219.8%22 cy=%229.6%22 r=%222.2%22/%3E%3Cpath d=%22M12 11.4c2.9 0 5.4 2.4 5.4 5 0 2.3-1.8 3.6-3.4 3.6-.9 0-1.4-.4-2-.4s-1.1.4-2 .4c-1.6 0-3.4-1.3-3.4-3.6 0-2.6 2.5-5 5.4-5z%22/%3E%3C/g%3E%3C/svg%3E") 16 16,grab;--cur-grabbing:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(16 16) scale(1.2) translate(-12 -14)%22 fill=%22#526B75%22 stroke=%22#29363B%22 stroke-width=%221.05%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%227.4%22 cy=%2211.6%22 r=%221.9%22/%3E%3Ccircle cx=%2210.2%22 cy=%229.4%22 r=%222%22/%3E%3Ccircle cx=%2213.8%22 cy=%229.4%22 r=%222%22/%3E%3Ccircle cx=%2216.6%22 cy=%2211.6%22 r=%221.9%22/%3E%3Cpath d=%22M12 11.4c2.9 0 5.4 2.4 5.4 5 0 2.3-1.8 3.6-3.4 3.6-.9 0-1.4-.4-2-.4s-1.1.4-2 .4c-1.6 0-3.4-1.3-3.4-3.6 0-2.6 2.5-5 5.4-5z%22/%3E%3C/g%3E%3C/svg%3E") 16 16,grabbing;--cur-up:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate(16 18) scale(1.05) translate(-12 -12)%22 fill=%22#526B75%22 stroke=%22#29363B%22 stroke-width=%221.05%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%224.2%22 cy=%229.6%22 r=%222.2%22/%3E%3Ccircle cx=%228.3%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2215.7%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2219.8%22 cy=%229.6%22 r=%222.2%22/%3E%3Cpath d=%22M12 11.4c2.9 0 5.4 2.4 5.4 5 0 2.3-1.8 3.6-3.4 3.6-.9 0-1.4-.4-2-.4s-1.1.4-2 .4c-1.6 0-3.4-1.3-3.4-3.6 0-2.6 2.5-5 5.4-5z%22/%3E%3C/g%3E%3Cpath d=%22M11.5 5 16 1.2 20.5 5%22 fill=%22none%22 stroke=%22#29363B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 16 16,n-resize;--cur-down:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22rotate(180 16 16)%22%3E%3Cg transform=%22translate(16 18) scale(1.05) translate(-12 -12)%22 fill=%22#526B75%22 stroke=%22#29363B%22 stroke-width=%221.05%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%224.2%22 cy=%229.6%22 r=%222.2%22/%3E%3Ccircle cx=%228.3%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2215.7%22 cy=%225.2%22 r=%222.3%22/%3E%3Ccircle cx=%2219.8%22 cy=%229.6%22 r=%222.2%22/%3E%3Cpath d=%22M12 11.4c2.9 0 5.4 2.4 5.4 5 0 2.3-1.8 3.6-3.4 3.6-.9 0-1.4-.4-2-.4s-1.1.4-2 .4c-1.6 0-3.4-1.3-3.4-3.6 0-2.6 2.5-5 5.4-5z%22/%3E%3C/g%3E%3Cpath d=%22M11.5 5 16 1.2 20.5 5%22 fill=%22none%22 stroke=%22#29363B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E") 16 16,s-resize}
+
+/* paw grab cursors: hero prints and the paw-trail scrollbar */
+@media(pointer:fine){.collage .print{cursor:var(--cur-grab)}.collage .print.dragging{cursor:var(--cur-grabbing)}
+html.pawbar #pawbar{cursor:var(--cur-grab)}html.pawbar #pawbar.drag{cursor:var(--cur-grabbing)}}
+
+/* middle-click autoscroll: paw anchor + direction paws */
+#pawscroll{position:fixed;z-index:60;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(247,247,243,.94);border:1px solid rgba(82,107,117,.35);box-shadow:0 8px 20px -10px rgba(41,54,59,.45);pointer-events:none;opacity:0;scale:.6;transition:opacity .25s,scale .35s var(--ease)}
+#pawscroll.show{opacity:1;scale:1}
+#pawscroll svg{display:block;width:100%;height:100%}
+#pawscroll path{fill:none;stroke:#AFC4CA;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,translate .3s var(--ease)}
+#pawscroll use{fill:#526B75}
+#pawscroll.up .u{stroke:#29363B;translate:0 -1.5px}#pawscroll.down .d{stroke:#29363B;translate:0 1.5px}
+html.as-on,html.as-on *{cursor:var(--cur)!important;user-select:none}
+html.as-up,html.as-up *{cursor:var(--cur-up)!important}
+html.as-down,html.as-down *{cursor:var(--cur-down)!important}

@@ -34,8 +34,10 @@ if(!RM){
 }
 if(!FINE||!window.Draggable)return;
 let z=10;
+const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 Draggable.create(".collage .print",{
- type:"x,y",bounds:".hero",inertia:!!window.InertiaPlugin&&!RM,edgeResistance:.85,
+ type:"x,y",bounds:".hero",
+ cursor:cssVar("--cur-grab")||"grab",activeCursor:cssVar("--cur-grabbing")||"grabbing",inertia:!!window.InertiaPlugin&&!RM,edgeResistance:.85,
  onPress(){this.target.parentElement.style.zIndex=++z;this.target.classList.add("dragging")},
  onRelease(){this.target.classList.remove("dragging")}
 });

@@ -3,6 +3,7 @@ import {initScroll,initNav,initLookbook,initFaq,initDrawer,initMotion} from './m
 import {initCat} from './cat.js';
 import {initAlbum} from './album.js';
 import {initProgress} from './progress.js';
+import {initAutoscroll} from './autoscroll.js';
 
 renderAll();
 initScroll();
@@ -14,3 +15,4 @@ initMotion();
 initCat();
 initAlbum();
 initProgress();
+initAutoscroll();
