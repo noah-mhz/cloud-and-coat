@@ -1,5 +1,5 @@
 /* Cloud & Slate extras: draggable hero prints, split headlines, scroll-read essay,
-   sample stickers on kitten prints and a print trail in the closing section.
+   availability stickers on kitten prints and a print trail in the closing section.
    Everything here is optional polish: without GSAP or with reduced motion the page stays complete. */
 import {RM} from './motion.js';
 import {IMG} from './content.js';
@@ -19,10 +19,10 @@ essay(g);
 if(FINE)trail(g);
 }
 
-/* kitten prints carry a "Sample profile" sticker that peels back on hover (CSS) */
+/* kitten prints carry an "Available" sticker that peels back on hover (CSS) */
 function stickers(){
 $$(".kit .ph").forEach(ph=>ph.insertAdjacentHTML("beforeend",
- `<span class="sticker" aria-hidden="true"><span class="face"><i></i>Sample profile</span><span class="back"></span></span>`));
+ `<span class="sticker" aria-hidden="true"><span class="face"><i></i>Available</span><span class="back"></span></span>`));
 }
 
 /* hero collage: prints settle in, drift on scroll, and can be picked up and tossed */

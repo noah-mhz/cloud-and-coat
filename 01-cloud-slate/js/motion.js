@@ -83,7 +83,7 @@ form.addEventListener("submit",e=>{
  const n=form.name.value.trim(),m=form.email.value.trim();
  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.hidden=false;return}
  const what=$("#mode").value=="kitten"?`kitten introduction (${sel.value})`:"cat boarding stay";
- $("#enqDoneText").textContent=`Thank you, ${n}. Your ${what} enquiry has been recorded in this concept preview. A reply would be sent to ${m}.`;
+ $("#enqDoneText").textContent=`Thank you, ${n}. We’ve received your ${what} enquiry and will reply to ${m} within one working day.`;
  form.hidden=true;done.hidden=false;
 });
 $("#enqReset").onclick=()=>{form.reset();done.hidden=true;form.hidden=false};

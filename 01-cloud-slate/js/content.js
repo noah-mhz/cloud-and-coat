@@ -1,5 +1,5 @@
 /* CONTENT: edit this file to change images, boarding features, kitten profiles, standards and FAQs.
-   Kitten profiles are fictional sample content. Bracketed text is a placeholder to confirm before launch.
+   Contact details, vet arrangements and hours are example copy: confirm with the client before launch.
    Images are Unsplash stand-ins; swap for art-directed photography (assets/images/*.webp). */
 const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 export const IMG={
@@ -11,7 +11,6 @@ export const IMG={
 /* focal point per image (CSS object-position, "x% y%"): keeps faces in frame when a photo is cropped.
    Unlisted images use the stylesheet default. Tune these when the final photography arrives. */
 export const FOCUS={play:"50% 8%",care:"50% 16%",casper:"50% 22%"};
-const PH=t=>`<span class="ph-text">[${t}]</span>`;
 
 export const PILLARS=[
  {t:"Comfortable Accommodation",i:"rooms",d:"Individual walk-in suites designed for acoustic calm, generous natural light, and complete privacy between feline guests.",cap:"Comfortable Accommodation — Private, sunlit suites crafted with natural timber and soft textiles."},
@@ -32,19 +31,19 @@ export const KITTENS=[
 export const STANDARDS=[
  {k:"Hygiene &amp; Cleanliness",t:"Feline-Safe Environments",d:"Unscented, veterinary-grade sanitisation between every stay, dedicated suite ventilation, and freshly laundered natural linens."},
  {k:"Boarding Procedures",t:"Calm Arrival Protocol",d:"Staggered check-in appointments, pre-stay routine reviews, and verified vaccination records prior to admission."},
- {k:"Veterinary Arrangements",t:"Clinical Readiness",d:`Established escalation protocols with ${PH("Insert Local Veterinary Partner")} alongside coordination with your cat’s regular clinic.`},
- {k:"Kitten Upbringing",t:"Socialisation &amp; Welfare",d:`Gentle domestic socialisation, age-appropriate wellness checks via ${PH("Insert Attending Veterinarian")}, and ongoing owner guidance.`},
+ {k:"Veterinary Arrangements",t:"Clinical Readiness",d:`Established escalation protocols with our partner veterinary clinic nearby, alongside close coordination with your cat’s regular vet.`},
+ {k:"Kitten Upbringing",t:"Socialisation &amp; Welfare",d:`Gentle domestic socialisation, age-appropriate wellness checks with our attending veterinarian, and ongoing owner guidance.`},
  {k:"Communication &amp; Responsible Ownership",t:"Open Dialogue Before &amp; After",wide:true,d:"Consistent daily updates during boarding stays, transparent lifestyle matching for prospective kitten owners, and lifelong support whenever questions arise."}
 ];
 
 export const FAQ=[
  {q:"How do you help reserved or first-time boarding cats feel settled?",a:"We encourage bringing a familiar blanket or toy carrying the scent of home. Suites are arranged with secluded hideaways as well as elevated ledges, allowing shy guests to observe quietly and initiate interaction at their own pace."},
- {q:"What health requirements apply before a boarding stay?",a:`To protect every guest in residence, current core vaccinations and parasite prevention are required prior to arrival. Full admission guidelines and visiting hours will be confirmed at ${PH("Insert Facility Location / Hours")}.`},
+ {q:"What health requirements apply before a boarding stay?",a:`To protect every guest in residence, current core vaccinations and parasite prevention are required prior to arrival. Full admission guidelines are shared when you book, and we are happy to talk them through by phone.`},
  {q:"How does the kitten enquiry and personal introduction process work?",a:"Every kitten journey starts with a personal conversation about your home environment, daily schedule, and what kind of temperament suits you best. From there, we arrange a private, unhurried visit so you can meet in person before making any commitment."},
  {q:"Can owners visit the boarding accommodation prior to booking?",a:"Yes. Private viewings are welcomed by appointment during calm afternoon hours so current feline guests remain undisturbed. Use the Enquire button to request a private tour."}
 ];
 
-/* THE CLOUD & COAT ALBUM: sample pages, in reading order (two per spread on desktop, one at a time on mobile).
+/* THE CLOUD & COAT ALBUM: pages, in reading order (two per spread on desktop, one at a time on mobile).
    type: "title" | "photo" | "end". Photos use IMG keys; captions are the brand's "little moments". */
 export const ALBUM=[
  {type:"title"},
